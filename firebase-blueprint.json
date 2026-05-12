@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Teacher": {
+      "title": "Teacher",
+      "description": "School teacher information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "subject": { "type": "string" },
+        "specialty": { "type": "string" },
+        "classesInfo": { "type": "string" },
+        "image": { "type": "string" }
+      },
+      "required": ["id", "name", "subject"]
+    },
+    "SchoolEvent": {
+      "title": "School Event",
+      "description": "School activity or announcement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "gallery": { "type": "array", "items": { "type": "string" } },
+        "date": { "type": "string" },
+        "category": { "type": "string", "enum": ["thursday", "stars"] }
+      },
+      "required": ["id", "title"]
+    },
+    "GradeSchedule": {
+      "title": "Grade Schedule",
+      "description": "Weekly schedule for a specific grade",
+      "type": "object",
+      "properties": {
+        "grade": { "type": "string" },
+        "schedules": { "type": "array" }
+      },
+      "required": ["grade", "schedules"]
+    },
+    "SiteSettings": {
+      "title": "Site Settings",
+      "description": "Global configuration for the school portal",
+      "type": "object",
+      "properties": {
+        "adminUsername": { "type": "string" },
+        "adminPassword": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "schoolLogo": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "directorName": { "type": "string" },
+        "directorImage": { "type": "string" },
+        "directorPhone": { "type": "string" },
+        "telegramLink": { "type": "string" },
+        "whatsappLink": { "type": "string" },
+        "navLabels": { "type": "object" },
+        "hero": { "type": "object" },
+        "stats": { "type": "object" },
+        "inspiration": { "type": "object" },
+        "quickAccess": { "type": "object" },
+        "theme": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "teachers/{teacherId}": {
+      "schema": "Teacher",
+      "description": "List of school teachers"
+    },
+    "events/{eventId}": {
+      "schema": "SchoolEvent",
+      "description": "School events and activities"
+    },
+    "schedules/{scheduleId}": {
+      "schema": "GradeSchedule",
+      "description": "Class schedules by grade"
+    },
+    "config/site": {
+      "schema": "SiteSettings",
+      "description": "Global site settings"
+    }
+  }
+}
